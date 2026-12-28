@@ -1,0 +1,29 @@
+name: CI
+
+# Run this pipeline on every push
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest
+
+  docker:
+    # Only runs if the tests passed
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t mini-app:${{ github.sha }} .
+      - name: Start container and check that it works
+        run: |
+          docker run -d -p 8000:8000 mini-app:${{ github.sha }}
+          sleep 5
+          curl --fail http://localhost:8000/health
