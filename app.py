@@ -12,4 +12,4 @@ def health():                               # to check if the app still runs
 
 @app.get("/hello/{name}")                   # {name} is a parameter, i.e. placeholder. For /hello/Lea it would be name="Lea"
 def hello(name: str):
-    return {"message": f"Hello {name}!"}
+    return {"message": f"Hallo {name}!"}
