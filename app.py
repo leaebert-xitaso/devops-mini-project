@@ -1,10 +1,14 @@
 from fastapi import FastAPI                 # loads class FastAPI from library fastapi
                                             # fastapi is installed through requirement.txt
+from fastapi.responses import RedirectResponse
 
-app = FastAPI()                    # creates the application object
+app = FastAPI()                             # creates the application object
                                             # stores it in the variable 'app'
 
-
+@app.get("/", include_in_schema=False)      # main page: forward visitors to the /docs page
+def root():
+    return RedirectResponse(url="/docs")
+  
 @app.get("/health")                         # decorator: if someone sends a get-request to /health, execute the function below
 def health():                               # to check if the app still runs
     return {"status": "ok"}
