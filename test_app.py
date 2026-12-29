@@ -14,3 +14,9 @@ def test_health():
 def test_hello():
     response = client.get("/hello/Lea")
     assert response.json() == {"message": "Hallo Lea!"}
+
+
+def test_fact():
+    response = client.get("/fact")
+    assert response.status_code == 200
+    assert "fact" in response.json()
